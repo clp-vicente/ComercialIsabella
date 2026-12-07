@@ -1025,7 +1025,8 @@ h2 em {
 
 .carousel-arrow {
   position: absolute;
-  bottom: 24px;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 9;
   display: grid;
   place-items: center;
@@ -1052,7 +1053,7 @@ h2 em {
   border-color: var(--yellow);
   background: var(--yellow);
   color: var(--ink);
-  transform: scale(1.04);
+  transform: translateY(-50%) scale(1.04);
 }
 
 .carousel-arrow--prev {
@@ -3125,7 +3126,6 @@ h2 em {
   }
 
   .carousel-arrow {
-    bottom: 14px;
     width: 40px;
     height: 40px;
   }
