@@ -1,7 +1,16 @@
 "use client";
 
-import { Children, useRef, useState, type ReactNode, type TouchEvent as ReactTouchEvent } from "react";
+import {
+  Children,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type TouchEvent as ReactTouchEvent,
+} from "react";
 import { ArrowLeftIcon, ArrowRightIcon } from "@/components/icons";
+
+const AUTOPLAY_MS = 12000;
 
 type HeroCarouselProps = {
   labels: string[];
@@ -13,6 +22,16 @@ export function HeroCarousel({ labels, children }: HeroCarouselProps) {
   const total = slides.length;
   const [index, setIndex] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (total <= 1) return;
+
+    const timer = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % total);
+    }, AUTOPLAY_MS);
+
+    return () => window.clearInterval(timer);
+  }, [total, index]);
 
   if (total === 0) return null;
 
@@ -46,6 +65,13 @@ export function HeroCarousel({ labels, children }: HeroCarouselProps) {
       aria-roledescription="carrusel"
       aria-label="Secciones destacadas"
     >
+      <div className="hero-carousel__progress" aria-hidden="true">
+        <span
+          key={index}
+          className="hero-carousel__progress-bar"
+          style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+        />
+      </div>
       <div
         className="hero-carousel__viewport"
         onTouchStart={handleTouchStart}

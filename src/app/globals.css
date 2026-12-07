@@ -3551,3 +3551,38 @@ h2 em {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes hero-carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-carousel__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.hero-carousel__progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  transform-origin: left center;
+  animation-name: hero-carousel-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.hero-carousel__progress-bar.is-paused {
+  animation-play-state: paused;
+}

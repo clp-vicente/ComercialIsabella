@@ -45,7 +45,7 @@ export const searchIndex = products.map((product) => ({
 }));
 
 const CATEGORY_IMAGE_TERMS: Record<string, string[]> = {
-  dormitorio: ["aterciopeladas", "compose", "2 plazas", "verde"],
+  dormitorio: ["almohada", "luxury", "berna"],
   cocina: ["cafetera electrica", "telefunken"],
   decoracion: ["aroma home gift set"],
   organizacion: ["especiero giratorio"],
@@ -54,7 +54,7 @@ const CATEGORY_IMAGE_TERMS: Record<string, string[]> = {
 };
 
 const HERO_TERMS = ["alfombra tomisa", "140"];
-const EDITORIAL_TERMS = ["aterciopeladas", "compose", "2 plazas", "verde"];
+const EDITORIAL_TERMS = ["almohada", "luxury", "berna"];
 
 function findByTerms(terms: string[]): Product | undefined {
   const normalized = terms.map(normalizeText);
