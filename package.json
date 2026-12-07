@@ -1,0 +1,30 @@
+{
+  "name": "comercializadora-isabella",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de Comercializadora Isabella, productos para el hogar.",
+  "packageManager": "npm@11.20.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "catalog": "node scripts/build-catalog.mjs",
+    "dev": "npm run catalog && next dev",
+    "prebuild": "npm run catalog",
+    "build": "next build",
+    "postbuild": "node scripts/fix-rsc-paths.mjs",
+    "typecheck": "tsc --noEmit",
+    "preview": "npx serve out"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

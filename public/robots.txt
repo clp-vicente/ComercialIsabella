@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Sitio estático de catálogo. Las compras se completan en comercialisabella.cl
